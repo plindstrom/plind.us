@@ -1,8 +1,17 @@
 {meta:title=Error Page - }
 {meta:description=Sorry, the resource you requested could not be found or something went wrong.}
 {inc:header.html}
-    <main>
-      <h2>Error</h2>
-      <p>Sorry, something went wrong!</p>
-    </main>
+        <nav>
+            <ul class="breadcrumb">
+                <li><a href="/">Home</a></li>
+                <li>Error</li>
+            </ul>
+        </nav>
+        <main>
+            <h2>Error</h2>
+            <p>Sorry, something went wrong!  It appears you might have found an old link that is no longer valid.</p>
+            <p>You can <a href="/">return to the home page</a> or <a href="javascript:history.back()">go back to where you were</a>.</p>
+            <p>If you need assistance, please <a href="mailto:plind@sdf.org">reach out to me via email</a>.</p>
+            <p style="font-size: xx-large; text-align: center;">&#128534;</p>
+        </main>
 {inc:footer.html}

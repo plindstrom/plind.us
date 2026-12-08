@@ -1,342 +1,282 @@
 /*
   File Name  global.css
   Project    plind.us
-  Version    9.1.0
+  Version    9.2.0
   Author     Peter Lindstrom
   Purpose    Global styles utilized throughout the site.
-  Copyright  2003-2024, Peter Lindstrom
+  Copyright  2003-2026, Peter Lindstrom
   Link       https://github.com/plindstrom/plind.us
 */
 
 
-/* Define style variables -------------------------------------------------- */
-@import url("https://fonts.googleapis.com/css?family=Fira+Mono");
-
-:root{
-  --grey-dark: rgb(20,24,32);
-  --grey-medium-dark: rgb(40,44,52);
-  --grey-medium: rgb(41,48,61);
-  --grey-medium-light: rgb(71,78,91);
-  --grey-light: rgb(171,178,191);
-  --grey-white: rgb(191,198,211);
-  --red-medium: rgb(224,108,117);
-  --green-medium: rgb(152,195,121);
-  --orange-medium: rgb(209,154,102);
-  --blue-medium: rgb(97,175,239);
-  --purple-medium: rgb(198,120,221);
-  --cyan-medium: rgb(86,182,194);
-}
-
-
-/* Set default formatting -------------------------------------------------- */
-html,body,header,footer,nav,main,section,article,aside,h1,h2,h3,h4,h5,h6,ol,ul,img,p{
-  display: block;
-  margin: 0;
-  padding: 0;
-  border: none;
-}
-
-html{
-  font-size: 100%;
+/* Global ------------------------------------------------------------------ */
+:root {
+    --white: rgb(255, 255, 255);
+    --gray-xxlight: rgb(242, 242, 242);
+    --gray-xlight: rgb(235, 235, 235);
+    --gray: rgb(226, 226, 226);
+    --gray-dark: rgb(175, 175, 175);
+    --red: rgb(225, 0, 0);
+    --red-code: rgb(224, 108, 117);
+    --green: rgb(0, 225, 0);
+    --code-green: rgb(152, 195, 121);
+    --blue-xlight: rgb(227, 241, 255);
+    --blue-light: rgb(202, 216, 230);
+    --blue: rgb(0, 0, 255);
+    --blue-dark: rgb(0, 74, 127);
+    --blue-xdark: rgb(0, 54, 107);
+    --blue-xxdark: rgb(0, 44, 97);
+    --code-blue: rgb(97, 175, 239);
+    --code-orange: rgb(209, 154, 102);
+    --code-cyan: rgb(86, 182, 194);
+    --purple: rgb(100, 0, 200);
+    --code-purple: rgb(198, 120, 221);
+    --goldenrod: rgb(255, 241, 170);
+    --black-blue: rgb(10, 12, 16);
+    --black: rgb(0, 0, 0);
 }
 
 body{
-  background-color: var(--grey-dark);
-  font-family: 'Fira Mono', monospace;
-  color: var(--grey-light);
-}
-
-h1{
-  margin: 0 0 1rem 0;
-  font-size: calc(1.8rem + 0.5vw);
-  color: var(--orange-medium);
-}
-
-h2{
-  margin: 4rem 0 0.5rem 0;
-  font-size: calc(1.4rem + 0.5vw);
-  color: var(--green-medium);
-}
-
-h2:first-child{
-  margin: 0 0 0.5rem 0;
-}
-
-h3{
-  margin: 3rem 1rem 0.5rem 1rem;
-  font-size: calc(1.2rem + 0.3vw);
-  color: var(--cyan-medium);
-}
-
-h4{
-  margin: 2rem 1rem 0.5rem 1rem;
-  font-size: calc(1.2rem + 0.3vw);
-  text-decoration: underline;
-  color: var(--grey-white);
-}
-
-h5{
-  margin: 2rem 1rem 0.5rem 1rem;
-  font-size: calc(1.1rem + 0.3vw);
-  color: var(--grey-light);
-}
-
-h6{
-  margin: 2rem 1rem 0.5rem 1rem;
-  font-size: calc(1rem + 0.3vw);
-  font-weight: normal;
-  font-style: italic;
-  color: var(--grey-light);
-}
-
-p{
-  margin: 0 1rem 2rem 1rem;
-  font-size: calc(1rem + 0.3vw);
-}
-
-p:last-child{
-  margin: 0 1rem;
-}
-
-ol,ul{
-  font-size: calc(1rem + 0.3vw);
-  list-style-position: outside;
-}
-
-ol{
-  margin: 0 1rem 2rem 3.5rem;
-}
-
-ul{
-  margin: 0 1rem 2rem 2.5rem;
-  list-style-type: square;
-}
-
-table{
-  margin: 0 1rem 2rem 1rem;
-  border: 0.2rem solid var(--grey-medium-light);
-  border-collapse: collapse;
-  font-size: calc(1rem + 0.3vw);
-}
-
-th,td{
-  padding: 0.5rem;
-  border: 0.1rem solid var(--grey-medium-light);
-}
-
-th{
-  border-bottom: 0.2rem solid var(--grey-medium-light);
-  background-color: var(--grey-dark);
-}
-
-tr:nth-child(odd){
-  background-color: var(--grey-medium);
-}
-
-a{
-  color: var(--blue-medium);
-}
-
-a:hover{
-  color: var(--red-medium);
-  text-decoration: underline;
-}
-
-br{
-  clear: both;
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    background: var(--gray-xxlight);
 }
 
 
-/* Page header ------------------------------------------------------------- */
-header{
-  padding: 2rem;
-  text-align: center;
-}
-
-header div.header-title{
-  font-size: calc(1.8rem + 0.5vw);
-  font-weight: bold;
-}
-
-header div.header-title a{
-  text-decoration: none;
-  color: var(--purple-medium);
-}
-
-
-/* Page navigation --------------------------------------------------------- */
-nav{
-  padding: 2rem;
-  background-color: var(--grey-medium);
-  border-top: 0.2rem solid var(--grey-medium-light);
-  border-right: 0.2rem solid var(--grey-medium-light);
-  border-left: 0.2rem solid var(--grey-medium-light);
-}
-
-nav div.nav-path{
-  font-size: calc(0.7rem + 0.3vw);
-}
-
-nav div.nav-path a{
-  text-decoration: none;
-}
-
-
-/* Page content ------------------------------------------------------------ */
-main{
-  padding: 2rem;
-  background-color: var(--grey-medium-dark);
-  border: 0.2rem solid var(--grey-medium-light);
-}
-
-ul.recipe-info{
-  list-style-type: none;
-}
-
-
-/* Abstract Stuff... Color Waves! ------------------------------------------ */
-#waves{
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-.waves-column{
-  flex: 10%;
-  color: var(--grey-medium-dark);
-}
-
-.column-a,.column-b,.column-c,.column-d,.column-e,.column-f{
-  height: 2rem;
-  background-color: var(--grey-medium-dark);
-  animation-duration: 4s;
-  animation-iteration-count: infinite;
-}
-
-.column-a{
-  animation-name: animation-a;
-}
-
-.column-b{
-  animation-name: animation-b;
-}
-
-.column-c{
-  animation-name: animation-c;
-}
-
-.column-d{
-  animation-name: animation-d;
-}
-
-.column-e{
-  animation-name: animation-e;
-}
-
-.column-f{
-  animation-name: animation-f;
-}
-
-.row-2{
-  animation-delay: 0.25s;
-}
-
-.row-3{
-  animation-delay: 0.5s;
-}
-
-.row-4{
-  animation-delay: 0.75s;
-}
-
-.row-5{
-  animation-delay: 1s;
-}
-
-.row-6{
-  animation-delay: 1.25s;
-}
-
-.row-7{
-  animation-delay: 1.5s;
-}
-
-.row-8{
-  animation-delay: 1.75s;
-}
-
-@keyframes animation-a{
-  0% { background-color: var(--purple-medium); }
-  50% { background-color: var(--cyan-medium); }
-  100% { background-color: var(--purple-medium); }
-}
-
-@keyframes animation-b{
-  0% { background-color: var(--cyan-medium); }
-  50% { background-color: var(--orange-medium); }
-  100% { background-color: var(--cyan-medium); }
-}
-
-@keyframes animation-c{
-  0% { background-color: var(--orange-medium); }
-  50% { background-color: var(--green-medium); }
-  100% { background-color: var(--orange-medium); }
-}
-
-@keyframes animation-d{
-  0% { background-color: var(--green-medium); }
-  50% { background-color: var(--red-medium); }
-  100% { background-color: var(--green-medium); }
-}
-
-@keyframes animation-e{
-  0% { background-color: var(--red-medium); }
-  50% { background-color: var(--blue-medium); }
-  100% { background-color: var(--red-medium); }
-}
-
-@keyframes animation-f{
-  0% { background-color: var(--blue-medium); }
-  50% { background-color: var(--purple-medium); }
-  100% { background-color: var(--blue-medium); }
-}
-
-
-/* Page footer ------------------------------------------------------------- */
-footer{
-  padding: 2rem;
-  font-size: calc(0.6rem + 0.3vw);
-}
-
-footer p.footer-updated{
-  float: left;
-  margin: 0;
-  font-size: calc(0.6rem + 0.3vw);
-}
-
-footer p.footer-license{
-  float: right;
-  margin: 0;
-  font-size: calc(0.6rem + 0.3vw);
-}
-
-
-/* Conditional content formatting ------------------------------------------ */
-@media only screen and (max-width: 1023px){
-  main,nav{
-    border-left: none;
-    border-right: none;
-  }
-
-  footer p.footer-updated, footer p.footer-license{
-    float: none;
+/* Header ------------------------------------------------------------------ */
+header {
+    padding: 2rem 1rem;
+    border-bottom: 0.1rem solid var(--black-blue);
+    background: var(--blue-xdark);
     text-align: center;
+}
+
+@media only screen and (max-width: 1063px){
+    header{
+        margin: 0 auto;
+        border-top: none;
+        border-right: none;
+        border-left: none;
+    }
+}
+
+@media only screen and (min-width: 1064px){
+    header{
+        max-width: 1000px;
+        margin: 1rem auto 0 auto;
+        border-top: 0.1rem outset var(--black-blue);
+        border-right: 0.1rem outset var(--black-blue);
+        border-left: 0.1rem outset var(--black-blue);
+    }
+}
+
+header h1{
+    margin: 0;
+    text-transform: uppercase;
+}
+
+header a:link{
+    color: var(--blue-xlight);
+    text-decoration: none;
+}
+
+header a:visited{
+    color: var(--blue-xlight);
+}
+
+header a:visited:hover{
+    color: var(--blue-xlight);
+}
+
+header a:hover{
+    text-decoration: underline;
+    color: var(--white);
+}
+
+
+/* Breadcrumb bar ---------------------------------------------------------- */
+nav{
+    margin: 0 auto;
+    padding: 0.5rem 1rem;
+    border-top: 0.1rem solid var(--blue-dark);
+    border-bottom: 0.1rem solid var(--black-blue);
+    background-color: var(--blue-xxdark);
+    font-size: 0.8rem;
+    color: var(--blue-light);
+}
+
+@media only screen and (max-width: 1063px){
+    nav{
+        border-right: none;
+        border-left: none;
+    }
+}
+
+@media only screen and (min-width: 1064px){
+    nav{
+        max-width: 1000px;
+        border-right: 0.1rem outset var(--black-blue);
+        border-left: 0.1rem outset var(--black-blue);
+    }
+}
+
+nav ul{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav ul li{
+    margin: 0;
+    padding: 0;
+    display: inline;
+}
+
+nav ul li+li:before{
+    padding: 0 0.5rem;
+    color: var(--blue-light);
+    content: "/\00a0";
+}
+
+nav ul li a:link,
+nav ul li a:visited{
+    color: var(--blue-xlight);
+    text-decoration: none;
+}
+
+nav ul li a:hover{
+    text-decoration: underline;
+}
+
+
+/* Main content ------------------------------------------------------------ */
+main{
+    margin: 0 auto;
+    padding: 1rem;
+    border-bottom: 0.1rem solid var(--gray-dark);
+    background-color: var(--white);
+}
+
+@media only screen and (max-width: 1063px){
+    main{
+        border-top: none;
+        border-right: none;
+        border-left: none;
+    }
+}
+
+@media only screen and (min-width: 1064px){
+    main{
+        max-width: 1000px;
+        border-top: 0.1rem solid var(--black-blue);
+        border-right: 0.1rem outset var(--gray-dark);
+        border-left: 0.1rem outset var(--gray-dark);
+    }
+}
+
+main a:link{
+    color: var(--blue);
+}
+
+main a:visited{
+    color: var(--purple);
+}
+
+main a:visited:hover{
+    color: var(--red);
+}
+
+main a:hover{
+    color: var(--red);
+}
+
+main p.back-link{
+    color: var(--blue);
+    text-align: center;
+}
+
+main p.back-link a:visited{
+    color: var(--blue);
+}
+
+main a:active,
+main p.back-link a:active{
+    background-color: var(--blue);
+    color: var(--white);
+}
+
+main table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+main table th,
+main table td {
+    padding: 0.25rem;
+    border: 0.2rem ridge var(--gray-xlight);
+}
+
+main table th.number,
+main table td.number {
+    text-align: right;
+}
+
+main ol.recipe-directions li{
+    margin-bottom: 1rem;
+}
+
+main span.recipe-ingredient{
+    font-weight: bold;
+    background-color: var(--goldenrod);
+}
+
+
+/* Footer ------------------------------------------------------------------ */
+footer {
+    margin: 0 auto 1rem auto;
+    padding: 1rem;
+    border-top: 0.1rem solid var(--white);
+    background-color: var(--gray);
+    text-align: center;
+}
+
+@media only screen and (max-width: 1063px){
+    footer{
+        border-right: none;
+        border-bottom: none;
+        border-left: none;
+        background: var(--gray-xxlight);
+        background: linear-gradient(0deg, var(--gray-xxlight) 0%, var(--gray) 100%);
   }
 }
 
-@media only screen and (min-width: 1024px){
-  #page-wrapper{
-    width: 80%;
-    margin: 2rem auto;
-  }
+@media only screen and (min-width: 1064px){
+    footer{
+        max-width: 1000px;
+        border-right: 0.1rem outset var(--gray-dark);
+        border-bottom: 0.1rem outset var(--gray-dark);
+        border-left: 0.1rem outset var(--gray-dark);
+    }
+}
+
+footer a:link{
+    color: var(--blue);
+}
+
+footer a:visited{
+    color: var(--purple);
+}
+
+footer a:visited:hover{
+    color: var(--red);
+}
+
+footer a:hover{
+    color: var(--red);
+}
+
+footer a:active{
+    background-color: var(--blue);
+    color: var(--white);
 }

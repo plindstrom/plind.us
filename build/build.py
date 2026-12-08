@@ -1,10 +1,12 @@
-import yaml
-import glob
+#!/usr/bin/env python3
+
 import datetime
-import pathlib
+import glob
 import re
-import sys
 import shutil
+import sys
+
+import yaml
 
 
 # =============================================================================
@@ -59,14 +61,14 @@ def open_file(path):
 #
 def write_file(path, html):
     with open(path, "w") as file:
-        file.write(html)    
+        file.write(html)
 
 
 # =============================================================================
 # Add Include Files Function
 #
 # Purpose:
-#   Search the provided HTML for include placeholders (e.g. {inc:header.html}) 
+#   Search the provided HTML for include placeholders (e.g. {inc:header.html})
 #   and replace with content from the include file.
 #
 # Parameters:
@@ -88,7 +90,7 @@ def add_include_files(html):
 # Add Dynamic Variables Function
 #
 # Purpose:
-#   Search the provided HTML for variable placeholders (e.g. {var:updated}) 
+#   Search the provided HTML for variable placeholders (e.g. {var:updated})
 #   and replace with current values.
 #
 # Parameters:
@@ -108,7 +110,7 @@ def add_dynamic_vars(html):
 # Add Metadata Variables Function
 #
 # Purpose:
-#   Search the provided HTML for metadata placeholders (e.g. {meta:title=abc}) 
+#   Search the provided HTML for metadata placeholders (e.g. {meta:title=abc})
 #   and replace with specified values.
 #
 # Parameters:
@@ -122,7 +124,7 @@ def add_meta_vars(html):
     for key in keys:
         val_pos = re.search(r"(?<=meta:" + key + "=).*(?=})", html)
         html = html.replace("{meta:" + key + "}", html[val_pos.start():val_pos.end()])
-        html = html.replace("{meta:" + key + "=" + html[val_pos.start():val_pos.end()] + "}", "")    
+        html = html.replace("{meta:" + key + "=" + html[val_pos.start():val_pos.end()] + "}", "")
     return html
 
 
@@ -130,7 +132,7 @@ def add_meta_vars(html):
 # Add Config Variables Function
 #
 # Purpose:
-#   Search the provided HTML for config placeholders (e.g. {cfg:site_name}) 
+#   Search the provided HTML for config placeholders (e.g. {cfg:site_name})
 #   and replace with values set in cfg.yaml.
 #
 # Parameters:
@@ -197,7 +199,7 @@ def main():
     #
     print("Copy static files... ", end = "")
     try:
-        shutil.rmtree("build")
+        shutil.rmtree("build", ignore_errors=True)
         shutil.copytree("template/static", "build")
     except Exception as err:
         print(f"error!  Static files could not be copied.\n\n{err=}, {type(err)=}")

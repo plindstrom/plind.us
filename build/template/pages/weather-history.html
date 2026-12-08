@@ -1,0 +1,31 @@
+{meta:title=Historical Weather Station Data - }
+{meta:description=Historical weather data from Denver, Colorado.}
+{inc:header.html}
+            <nav>
+                <ul class="breadcrumb">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/weather.html">Weather Station in Denver, Colorado</a></li>
+                    <li>Historical Weather Station Data</li>
+                </ul>
+            </nav>
+            <main>
+                <h2>Historical Weather Station Data</h2>
+                <p>Years: <a href="weather-history.html?year=2026">2026</a>, <a href="weather-history.html?year=2025">2025</a>, <a href="weather-history.html?year=2024">2024</a>, <a href="weather-history.html?year=2023">2023</a>, <a href="weather-history.html?year=2022">2022</a>, <a href="weather-history.html?year=2021">2021</a></p>
+
+                <!-- START: Get weather data -->
+                <script type="text/javascript" src="/js/papaparse.min.js"></script>
+                <script type="text/javascript" src="/js/wx-historical.js"></script>
+                <!-- END: Get weather data -->
+
+                <h3>Summary of Year <span id="value-year">--</span></h3>
+                <ul>
+                    <li>Average Temperature: <strong><span id="value-stat-temperature">--</span>&deg;F</strong></li>
+                    <li>Hottest Temperature: <strong><span id="value-stat-max-temperature">--</span>&deg;F</strong></li>
+                    <li>Coldest Temperature: <strong><span id="value-stat-min-temperature">--</span>&deg;F</strong></li>
+                    <li>Total Precipitation: <strong><span id="value-stat-precipitation">--</span>"</strong></li>
+                </ul>
+                <h3>Weather Data</h3>
+                <div id="table-history"></div>
+                <p>&nbsp;</p>
+            </main>
+{inc:footer.html}
