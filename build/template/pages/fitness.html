@@ -1,0 +1,25 @@
+{meta:title=Fitness Data - }
+{meta:description=Tracking my progress with cycling and rowing workouts.}
+{inc:header.html}
+        <!-- <th>Output (kj)/Min</th> -->
+        <nav>
+            <ul class="breadcrumb">
+                <li><a href="../">Home</a></li>
+                <li>Fitness Data</li>
+            </ul>
+        </nav>
+        <main>
+            <h2>Fitness Data</h2>
+
+            <!-- START: Get fitness data -->
+            <script type="text/javascript" src="/js/papaparse.min.js"></script>
+            <script type="text/javascript" src="/js/fitness.js"></script>
+            <!-- End: Get fitness data -->
+
+            <p>Year: <a href="fitness.html">2026</a></p>
+            <h3>Cycling</h3>
+            <div id="cycling-table-history"></div>
+            <h3>Rowing</h3>
+            <div id="rowing-table-history"></div>
+        </main>
+{inc:footer.html}

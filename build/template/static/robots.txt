@@ -3,7 +3,7 @@
 # Version    9.0.0
 # Author     Peter Lindstrom
 # Purpose    Used by spiders to allow/disallow indexing of certain pages.
-# Copyright  2003-2022, Peter Lindstrom
+# Copyright  2003-2026, Peter Lindstrom
 # Link       https://github.com/plindstrom/plind.us
 
 User-agent: *
