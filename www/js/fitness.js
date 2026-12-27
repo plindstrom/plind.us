@@ -107,7 +107,7 @@ Papa.parse(cycling_csv, {
           th.className = "number";
           break;
         case "Avg. Speed (mph)":
-          th.textContent = (tSpeed / tCount).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          th.textContent = (tCount ? tSpeed / tCount : 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
           th.className = "number";
           break;
         case "Distance (mi)":
@@ -211,7 +211,7 @@ Papa.parse(rowing_csv, {
           th.className = "number";
           break;
         case "Avg. Speed (mph)":
-          th.textContent = (tSpeed / tCount).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          th.textContent = (tCount ? tSpeed / tCount : 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
           th.className = "number";
           break;
         case "Distance (m)":
